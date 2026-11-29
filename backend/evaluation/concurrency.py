@@ -15,7 +15,7 @@ RESULTS_DIR = (
     / "eval_results"
     / "concurrent"
     / "gpt_5_nano"
-    / f"qwen_semaphore_10_reproduction"
+    / f"qwen_semaphore_10_reproduction_2"
 )
 
 
