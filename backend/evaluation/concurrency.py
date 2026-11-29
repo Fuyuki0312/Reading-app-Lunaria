@@ -15,7 +15,7 @@ RESULTS_DIR = (
     / "eval_results"
     / "concurrent"
     / "gpt_5_nano"
-    / f"ollama_set_semaphore_{Config().OLLAMA_NUM_PARALLEL}"
+    / f"qwen_semaphore_10_reproduction"
 )
 
 
