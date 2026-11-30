@@ -14,8 +14,8 @@ RESULTS_DIR = (
     Path(__file__).resolve().parent
     / "eval_results"
     / "concurrent"
-    / "gpt_5_nano"
-    / f"qwen_semaphore_10_reproduction_2"
+    / "gpt_5_nano_qwen3_8B"
+    / "A"
 )
 
 
