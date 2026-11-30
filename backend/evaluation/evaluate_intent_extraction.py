@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 
 import pandas as pd
+import asyncio
 
 from app.config import Config
 from app.recommender.rag.llm.intent_extraction import extract_intents
@@ -17,7 +18,13 @@ DATASET_DIR = EVALUATION_DIR / "eval_dataset" / "intent_extraction_dataset"
 USER_DATASET_PATH = DATASET_DIR / "intent_eval_users.json"
 GROUND_TRUTH_PATH = DATASET_DIR / "intent_eval_ground_truth.json"
 
-RESULTS_DIR = EVALUATION_DIR / "eval_results" / "intent_extraction_metrics"
+RESULTS_DIR = (
+    EVALUATION_DIR
+    / "eval_results"
+    / "intent_extraction_metrics"
+    / "qwen3_8b"
+)
+
 PER_USER_METRICS_PATH = RESULTS_DIR / "per_user_metrics.csv"
 MEAN_METRICS_BY_TYPE_PATH = RESULTS_DIR / "mean_metrics_by_type.csv"
 OVERALL_METRICS_PATH = RESULTS_DIR / "mean_metrics.csv"
@@ -62,7 +69,7 @@ def format_metric(value: float | None) -> str:
 
 # Evaluation -----------------------------------------------------
 
-def main():
+async def main():
     with open(USER_DATASET_PATH, "r", encoding="utf-8") as file:
         eval_users = json.load(file)
 
@@ -98,7 +105,7 @@ def main():
         print(f"Evaluating Qwen for user {user_id} ({user['type']})...")
 
         matched_entities = match_entities(description)
-        actual = extract_intents(
+        actual = await extract_intents(
             user_description=description,
             entities=matched_entities
         )
@@ -132,4 +139,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    asyncio.run(main())
