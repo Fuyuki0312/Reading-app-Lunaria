@@ -1,0 +1,2 @@
+exact_match_accuracy,excluded_genre_precision,excluded_genre_recall,entity_intent_accuracy
+0.93,0.955,1.0,0.95
