@@ -29,7 +29,7 @@ class Config:
         self.NUM_DIGITS_ROUNDED_FOR_METRICS = 4
         self.NUM_DIGITS_ROUNDED_FOR_TIMINGS = 3
         self.MAX_CONCURRENT_INTENT_EXTRACTIONS = 2
-        self.OLLAMA_NUM_PARALLEL = 1
+        self.OLLAMA_NUM_PARALLEL = 2
 
 
     def get_system_prompt_for_model(
