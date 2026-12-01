@@ -1,0 +1,2 @@
+max_concurrent_intent_extractions,num_users,num_successful,num_failed,batch_total_s,mean_user_latency_s,mean_intent_extraction_s,mean_embedding_s,mean_chroma_query_s,mean_llm_rerank_s,mean_pipeline_total_s,mean_queue_wait_s
+2,100,100,0,83.885,40.469,1.299,0.02,0.002,13.06,14.382,26.085
