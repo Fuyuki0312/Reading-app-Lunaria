@@ -15,7 +15,7 @@ RESULTS_DIR = (
     / "eval_results"
     / "concurrent"
     / "gpt_5_nano_qwen3_8B"
-    / "A"
+    / "B"
 )
 
 
