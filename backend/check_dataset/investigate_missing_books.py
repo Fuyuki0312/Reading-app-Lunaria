@@ -117,3 +117,43 @@ not_found_work_ids = missing_work_ids - found_work_ids
 print()
 print("Unique classified works:", len(found_work_ids))
 print("Unclassified works:", len(not_found_work_ids))
+
+
+import random
+
+no_description = group_c - group_a - group_b
+
+random.seed(42)
+
+sample_ids = random.sample(
+    sorted(no_description),
+    20
+)
+
+for work_id in sample_ids:
+
+    book = missing_description[work_id]
+
+    print("Title:", book["title"])
+    print("Work ID:", work_id)
+    print("ISBN:", book["isbn"])
+    print("ISBN-13:", book["isbn13"])
+    print("-" * 60)
+
+sample_books = []
+
+for work_id in sample_ids:
+    sample_books.append(missing_description[work_id])
+
+with open(
+    "../dataset/books/missing_description_samples.json",
+    "w",
+    encoding="utf-8"
+) as file:
+
+    json.dump(
+        sample_books,
+        file,
+        ensure_ascii=False,
+        indent=4
+    )
